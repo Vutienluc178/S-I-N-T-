@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Biên Bản Sinh Hoạt Lớp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .output-box { 
+            background: #f8fafc; 
+            border: 2px dashed #cbd5e1; 
+            min-height: 200px;
+            transition: all 0.3s ease;
+        }
+        .output-box.has-content { 
+            background: white; 
+            border: 2px solid #10b981; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="gradient-bg py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold text-white text-center mb-2">📝 Tạo Biên Bản Sinh Hoạt Lớp</h1>
+            <p class="text-blue-100 text-center">Công cụ hỗ trợ giáo viên chủ nhiệm tạo biên bản nhanh chóng</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Form Input -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                    <span class="bg-blue-100 p-2 rounded-lg mr-3">📋</span>
+                    Thông Tin Sinh Hoạt Tuần
+                </h2>
+
+                <form id="meetingForm" class="space-y-6">
+                    <!-- Thông tin tuần -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tuần số</label>
+                            <input type="number" id="weekNumber" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="VD: 8" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Học kỳ</label>
+                            <select id="semester" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                <option value="HKI">HKI</option>
+                                <option value="HKII">HKII</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Từ ngày</label>
+                            <input type="date" id="startDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Đến ngày</label>
+                            <input type="date" id="endDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        </div>
+                    </div>
+
+                    <!-- Kết quả thi đua -->
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h3 class="font-medium text-gray-800 mb-3 flex items-center">
+                            <span class="mr-2">🏆</span> Kết Quả Thi Đua
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tổng điểm</label>
+                                <input type="number" id="totalScore" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="VD: 85" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Xếp hạng</label>
+                                <input type="text" id="ranking" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="VD: 3/12" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nội dung thông báo -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nội dung thông báo & hoạt động</label>
+                        <textarea id="announcements" rows="6" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập các thông báo, hoạt động trong tuần...&#10;VD: &#10;- Thi học kỳ từ 15/1 đến 20/1&#10;- Họp phụ huynh ngày 18/1 lúc 19h&#10;- Nộp báo cáo tổng kết trước 22/1" required></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105">
+                        ✨ Tạo Biên Bản
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center justify-between">
+                    <span class="flex items-center">
+                        <span class="bg-green-100 p-2 rounded-lg mr-3">🤖</span>
+                        Prompt Đầy Đủ
+                    </span>
+                    <button id="copyBtn" class="bg-green-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-600 transition-colors hidden">
+                        📋 Sao chép Prompt
+                    </button>
+                </h2>
+
+                <div id="output" class="output-box rounded-lg p-4">
+                    <div class="text-center text-gray-500 py-8">
+                        <div class="text-4xl mb-4">🤖</div>
+                        <p>Điền thông tin bên trái và nhấn "Tạo Biên Bản" để xem prompt đầy đủ</p>
+                    </div>
+                </div>
+
+                <div id="fullContent" class="hidden mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-medium text-gray-800 mb-3">📋 Ví dụ kết quả mong muốn:</h3>
+                    <div id="fullText" class="text-sm text-gray-700 whitespace-pre-line bg-white p-4 rounded border"></div>
+                    <button id="copyFullBtn" class="mt-3 bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600 transition-colors">
+                        📋 Sao chép ví dụ kết quả
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('meetingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateMeetingMinutes();
+        });
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN');
+        }
+
+        function generateMeetingMinutes() {
+            const weekNumber = document.getElementById('weekNumber').value;
+            const semester = document.getElementById('semester').value;
+            const startDate = formatDate(document.getElementById('startDate').value);
+            const endDate = formatDate(document.getElementById('endDate').value);
+            const totalScore = document.getElementById('totalScore').value;
+            const ranking = document.getElementById('ranking').value;
+            const announcements = document.getElementById('announcements').value;
+
+            const fullPrompt = `Vai trò: Bạn là giáo viên chủ nhiệm xuất sắc và nhà tâm lý học có 20 năm kinh nghiệm.
+
+Ngữ cảnh: Tôi cung cấp nội dung sinh hoạt tuần từ nhà trường và thông tin thi đua lớp.
+
+Nhiệm vụ: Hãy soạn **biên bản sinh hoạt lớp hàng tuần** theo mẫu sau:
+
+1. **Tuần ${weekNumber} – ${semester} (Từ ngày ${startDate} đến ngày ${endDate})**
+2. **Kết quả thi đua:**
+   - Tổng điểm: ${totalScore}
+   - Xếp hạng: ${ranking}
+
+3. **Tổng hợp thông báo & Phân công nhiệm vụ:**
+   - Ghi các thông báo quan trọng dành cho HS khối 10 (K10).
+   - Trình bày ngắn gọn, dễ hiểu, có icon minh họa (📢⏰👥📚…).
+   - Nhắc rõ thời gian, địa điểm, trang phục (nếu có).
+   
+   **Nội dung thông báo tuần này:**
+${formatAnnouncementsForPrompt(announcements)}
+
+   - **Phân công cán bộ lớp:**
+     - 📋 Lớp trưởng **Quang Niên**: điểm danh, báo cáo sĩ số.
+     - 🎉 Bí thư phong trào **Cẩm Tiên**: triển khai hoạt động, chụp ảnh minh chứng.
+     - 📚 Lớp phó học tập **Tuyết Nhi**: chuẩn bị tài liệu, ghi chép.
+     - ⚖️ Lớp phó kỷ luật **Quốc Hòa**: theo dõi nề nếp, nhắc nhở trật tự.
+   - **Phân công 4 tổ trưởng:**
+     - Tổ 1: chuẩn bị đồ dùng/đạo cụ.
+     - Tổ 2: chuẩn bị nội dung thảo luận nhóm.
+     - Tổ 3: báo cáo kết quả sau hoạt động.
+     - Tổ 4: tổng kết, rút kinh nghiệm.
+
+Đầu ra:
+1. Một bản biên bản hoàn chỉnh, ngắn gọn, truyền cảm hứng, có thể đăng ngay trên nhóm Zalo lớp cho học sinh và phụ huynh.
+2. Nội dung văn bản đầy đủ để ghi vào biên bản`;
+
+            const sampleOutput = `📋 **BIÊN BẢN SINH HOẠT LỚP**
+
+🗓️ **Tuần ${weekNumber} – ${semester} (Từ ${startDate} đến ${endDate})**
+
+🏆 **Kết quả thi đua:**
+• Tổng điểm: ${totalScore}
+• Xếp hạng: ${ranking}
+
+📢 **Thông báo & Phân công nhiệm vụ:**
+
+${formatAnnouncements(announcements)}
+
+👥 **Phân công cán bộ lớp:**
+📋 Lớp trưởng **Quang Niên**: điểm danh, báo cáo sĩ số
+🎉 Bí thư phong trào **Cẩm Tiên**: triển khai hoạt động, chụp ảnh minh chứng  
+📚 Lớp phó học tập **Tuyết Nhi**: chuẩn bị tài liệu, ghi chép
+⚖️ Lớp phó kỷ luật **Quốc Hòa**: theo dõi nề nếp, nhắc nhở trật tự
+
+🔄 **Phân công 4 tổ trưởng:**
+• Tổ 1: chuẩn bị đồ dùng/đạo cụ
+• Tổ 2: chuẩn bị nội dung thảo luận nhóm  
+• Tổ 3: báo cáo kết quả sau hoạt động
+• Tổ 4: tổng kết, rút kinh nghiệm
+
+💪 Chúc các em một tuần học tập hiệu quả!`;
+
+            document.getElementById('output').innerHTML = `<pre class="whitespace-pre-wrap text-sm text-gray-800 leading-relaxed">${fullPrompt}</pre>`;
+            document.getElementById('output').classList.add('has-content');
+            
+            document.getElementById('fullText').textContent = sampleOutput;
+            document.getElementById('fullContent').classList.remove('hidden');
+            document.getElementById('copyBtn').classList.remove('hidden');
+        }
+
+        function formatAnnouncements(text) {
+            return text.split('\n').map(line => {
+                line = line.trim();
+                if (line && !line.startsWith('•') && !line.startsWith('-')) {
+                    return `• ${line}`;
+                }
+                return line.replace(/^-/, '•');
+            }).join('\n');
+        }
+
+        function formatAnnouncementsForFull(text) {
+            return text.split('\n').map(line => {
+                line = line.trim();
+                if (line && !line.startsWith('-')) {
+                    return `   - ${line}`;
+                }
+                return `   ${line}`;
+            }).join('\n');
+        }
+
+        function formatAnnouncementsForPrompt(text) {
+            return text.split('\n').map(line => {
+                line = line.trim();
+                if (line && !line.startsWith('-')) {
+                    return `   - ${line}`;
+                }
+                return `   ${line}`;
+            }).join('\n');
+        }
+
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const content = document.getElementById('output').textContent;
+            navigator.clipboard.writeText(content).then(() => {
+                this.textContent = '✅ Đã sao chép!';
+                setTimeout(() => {
+                    this.textContent = '📋 Sao chép Prompt';
+                }, 2000);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = content;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                this.textContent = '✅ Đã sao chép!';
+                setTimeout(() => {
+                    this.textContent = '📋 Sao chép Prompt';
+                }, 2000);
+            });
+        });
+
+        document.getElementById('copyFullBtn').addEventListener('click', function() {
+            const content = document.getElementById('fullText').textContent;
+            navigator.clipboard.writeText(content).then(() => {
+                this.textContent = '✅ Đã sao chép!';
+                setTimeout(() => {
+                    this.textContent = '📋 Sao chép ví dụ kết quả';
+                }, 2000);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = content;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                this.textContent = '✅ Đã sao chép!';
+                setTimeout(() => {
+                    this.textContent = '📋 Sao chép ví dụ kết quả';
+                }, 2000);
+            });
+        });
+
+        // Set default dates to current week
+        const today = new Date();
+        const monday = new Date(today.setDate(today.getDate() - today.getDay() + 1));
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+
+        document.getElementById('startDate').value = monday.toISOString().split('T')[0];
+        document.getElementById('endDate').value = sunday.toISOString().split('T')[0];
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b7009797559fe5',t:'MTc1NzI1NjQ1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
 
